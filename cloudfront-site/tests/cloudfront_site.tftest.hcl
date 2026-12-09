@@ -71,6 +71,14 @@ run "private_bucket_read_only_through_cloudfront" {
     condition     = length(aws_cloudfront_distribution.site.custom_error_response) == 0
     error_message = "Without spa, missing pages are real errors."
   }
+
+  assert {
+    condition = (
+      toset(flatten([for s in data.aws_iam_policy_document.site.statement : s.actions])) == toset(["s3:GetObject", "s3:ListBucket"]) &&
+      alltrue([for s in data.aws_iam_policy_document.site.statement : one(s.condition).variable == "AWS:SourceArn"])
+    )
+    error_message = "CloudFront reads objects and may check that a key exists (so a missing page is a 404, not a 403), only from this distribution."
+  }
 }
 
 run "one_bucket_by_default" {
@@ -106,6 +114,11 @@ run "failover_bucket_in_another_region" {
   assert {
     condition     = aws_s3_bucket_public_access_block.failover[0].restrict_public_buckets && aws_s3_bucket_versioning.failover[0].versioning_configuration[0].status == "Enabled"
     error_message = "The replica is as private (and versioned) as the primary."
+  }
+
+  assert {
+    condition     = toset(flatten([for s in data.aws_iam_policy_document.failover[0].statement : s.actions])) == toset(["s3:GetObject", "s3:ListBucket"])
+    error_message = "The replica answers a missing page with a 404 too."
   }
 }
 

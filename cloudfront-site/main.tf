@@ -99,6 +99,27 @@ data "aws_iam_policy_document" "site" {
       values   = [aws_cloudfront_distribution.site.arn]
     }
   }
+
+  # Without ListBucket, S3 answers a missing key with 403 AccessDenied, so a
+  # mistyped URL shows an S3 XML error instead of a real 404. This does not
+  # expose a listing: the cache policy forwards no query strings (no
+  # ?list-type) and "/" maps to index.html (default_root_object).
+  statement {
+    sid       = "CloudFrontNotFoundIs404"
+    actions   = ["s3:ListBucket"]
+    resources = [aws_s3_bucket.site.arn]
+
+    principals {
+      type        = "Service"
+      identifiers = ["cloudfront.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceArn"
+      values   = [aws_cloudfront_distribution.site.arn]
+    }
+  }
 }
 
 resource "aws_s3_bucket_policy" "site" {
