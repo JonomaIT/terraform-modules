@@ -1,7 +1,7 @@
 {
   "alb": "0.17.0",
   "app-dns": "0.17.0",
-  "cloudfront-site": "0.17.0",
+  "cloudfront-site": "0.17.1",
   "dynamodb-table": "0.17.0",
   "ecs-cluster": "0.17.0",
   "ecs-service": "0.17.0",
