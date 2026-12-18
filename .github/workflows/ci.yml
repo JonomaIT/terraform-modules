@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   terraform:
-    uses: JonomaIT/pipelines/.github/workflows/terraform-ci.yml@v2.13.3
+    uses: JonomaIT/pipelines/.github/workflows/terraform-ci.yml@v2.13.5
 
   docs:
     name: module READMEs up to date
