@@ -186,6 +186,55 @@ run "spa_returns_index_for_unknown_paths" {
   }
 }
 
+run "not_found_page_keeps_the_404" {
+  command = plan
+
+  variables {
+    not_found_page = "/404.html"
+  }
+
+  assert {
+    condition = (
+      one(aws_cloudfront_distribution.site.custom_error_response).error_code == 404 &&
+      one(aws_cloudfront_distribution.site.custom_error_response).response_code == 404 &&
+      one(aws_cloudfront_distribution.site.custom_error_response).response_page_path == "/404.html"
+    )
+    error_message = "A missing path shows the site's page, with status 404 (not 200)."
+  }
+}
+
+run "not_found_page_with_spa_is_refused" {
+  command = plan
+
+  variables {
+    spa            = true
+    not_found_page = "/404.html"
+  }
+
+  expect_failures = [var.not_found_page]
+}
+
+run "not_found_page_with_an_api_is_refused" {
+  command = plan
+
+  variables {
+    api            = { domain = "abc123.lambda-url.us-east-1.on.aws", function_name = "jonomait-prd-web-app-api" }
+    not_found_page = "/404.html"
+  }
+
+  expect_failures = [var.not_found_page]
+}
+
+run "not_found_page_is_a_path_from_the_root" {
+  command = plan
+
+  variables {
+    not_found_page = "404.html"
+  }
+
+  expect_failures = [var.not_found_page]
+}
+
 run "platform_apex_for_its_owner_gets_its_own_certificate" {
   command = plan
 

@@ -55,6 +55,22 @@ variable "spa" {
   default     = false
 }
 
+variable "not_found_page" {
+  type        = string
+  description = "Page of the site shown for a missing path, still with status 404 (e.g. /404.html). null = S3's XML error. Not for spa (index.html answers) nor api (the page would hide the API's own 404s)"
+  default     = null
+
+  validation {
+    condition     = var.not_found_page == null ? true : startswith(var.not_found_page, "/")
+    error_message = "not_found_page is a path from the root of the site, e.g. /404.html."
+  }
+
+  validation {
+    condition     = var.not_found_page == null || (!var.spa && var.api == null)
+    error_message = "not_found_page is only for a site without spa and without api."
+  }
+}
+
 variable "price_class" {
   type        = string
   description = "CloudFront edge locations: PriceClass_100 (US, Canada, Europe; cheapest), _200, _All"
