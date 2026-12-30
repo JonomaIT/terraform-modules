@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/JonomaIT/terraform-modules/compare/cloudfront-site/v0.17.1...cloudfront-site/v0.18.0) (2026-12-30)
+
+
+### Features
+
+* **cloudfront-site:** own page for missing paths, with status 404 ([#35](https://github.com/JonomaIT/terraform-modules/issues/35)) ([aec6056](https://github.com/JonomaIT/terraform-modules/commit/aec6056f358988f642cccd0247bc936b0b10866a))
+
 ## [0.17.1](https://github.com/JonomaIT/terraform-modules/compare/cloudfront-site/v0.17.0...cloudfront-site/v0.17.1) (2026-12-09)
 
 
