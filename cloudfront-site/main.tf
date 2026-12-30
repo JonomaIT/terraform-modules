@@ -255,6 +255,19 @@ resource "aws_cloudfront_distribution" "site" {
     }
   }
 
+  # Other sites: the site's own page, still a 404. If the site has no such page, CloudFront answers
+  # with the 404 it got looking for it.
+  dynamic "custom_error_response" {
+    for_each = var.not_found_page == null ? [] : [var.not_found_page]
+
+    content {
+      error_code            = 404
+      response_code         = 404
+      response_page_path    = custom_error_response.value
+      error_caching_min_ttl = 10
+    }
+  }
+
   restrictions {
     geo_restriction {
       restriction_type = "none"

@@ -58,6 +58,7 @@ More in [`examples/`](examples/). Every release of this module is a tag `<module
 | force_destroy | Allow destroying the bucket with files in it (labs); keep false where the files matter | `bool` | `false` | no |
 | hosts | Public names of the site (CloudFront aliases): one label under zone, or names in extra_zones | `list(string)` | n/a | yes |
 | name | App name = repo name (e.g. web-sales) | `string` | n/a | yes |
+| not_found_page | Page of the site shown for a missing path, still with status 404 (e.g. /404.html). null = S3's XML error. Not for spa (index.html answers) nor api (the page would hide the API's own 404s) | `string` | `null` | no |
 | prefix | Platform prefix (e.g. jonomait): every name starts with <prefix>-<env>-, the platform's parameters live under /<prefix>/<env>/platform | `string` | n/a | yes |
 | price_class | CloudFront edge locations: PriceClass_100 (US, Canada, Europe; cheapest), _200, _All | `string` | `"PriceClass_100"` | no |
 | spa | Single-page app: unknown paths return index.html with 200 | `bool` | `false` | no |
